@@ -16,7 +16,16 @@ import {
   Stethoscope,
   Mail,
   Download,
+  CalendarHeart,
+  Siren,
+  Megaphone,
 } from "lucide-react";
+
+const HERO_POINTS = [
+  { icon: CalendarHeart, label: "Seguimiento semana a semana" },
+  { icon: Siren, label: "Semáforo de salud y alerta SOS" },
+  { icon: Megaphone, label: "Pasa la Voz a tu pareja" },
+];
 
 // Reemplazar por los enlaces reales de las tiendas cuando la app esté publicada.
 const APP_STORE_URL = "#";
@@ -182,18 +191,29 @@ const Hero = () => (
         <div>
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white px-4 py-1.5">
             <Sparkles className="h-4 w-4 text-brand-500" />
-            <span className="text-xs font-bold uppercase tracking-[0.18em] text-brand-500">Cuidado que conecta</span>
+            <span className="text-xs font-bold uppercase tracking-[0.18em] text-brand-500">Para gestantes y sus parejas</span>
           </div>
 
-          <h1 className="text-[34px] font-extrabold leading-[1.1] tracking-tight text-ink min-[400px]:text-4xl sm:text-5xl lg:text-[58px]">
-            Tu compañera esencial en el{" "}
-            <span className="text-brand-500">camino de la maternidad.</span>
+          <h1 className="text-[32px] font-extrabold leading-[1.12] tracking-tight text-ink min-[400px]:text-4xl sm:text-5xl lg:text-[52px]">
+            Que tu pareja sepa cuándo lo necesitas,{" "}
+            <span className="text-brand-500">sin que tengas que explicarlo.</span>
           </h1>
 
-          <p className="mt-6 max-w-lg text-base leading-relaxed text-muted sm:text-lg">
-            Tecnología que te escucha, te orienta y te acompaña. Monitorea tu salud y la de tu bebé desde un solo lugar,
-            con la tranquilidad de sentirte siempre acompañada.
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+            HelpMom acompaña tu embarazo semana a semana, te avisa con un semáforo cuando algo no está bien y con un
+            toque le pide ayuda a tu acompañante.
           </p>
+
+          <ul className="mt-7 grid gap-3 sm:grid-cols-3 sm:gap-4">
+            {HERO_POINTS.map(({ icon: Icon, label }) => (
+              <li key={label} className="flex items-center gap-3 sm:flex-col sm:items-start sm:gap-2">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white shadow-sm ring-1 ring-brand-100">
+                  <Icon className="h-5 w-5 text-brand-500" />
+                </span>
+                <span className="text-sm font-bold leading-snug text-ink">{label}</span>
+              </li>
+            ))}
+          </ul>
 
           <StoreButtons className="mt-9" />
 
@@ -221,20 +241,25 @@ const Hero = () => (
           </div>
 
           <div className="absolute bottom-6 -left-2 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 sm:bottom-8 sm:-left-8 sm:px-5 sm:py-3.5 shadow-[0_20px_50px_rgba(0,0,0,0.12)]">
-            <div className="rounded-xl bg-emerald-50 p-2.5">
-              <Heart className="h-5 w-5 fill-emerald-500 text-emerald-500" />
+            <div className="flex items-center gap-1 rounded-xl bg-emerald-50 p-2.5" aria-hidden="true">
+              <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
+              <span className="h-2.5 w-2.5 rounded-full bg-amber-200" />
+              <span className="h-2.5 w-2.5 rounded-full bg-red-200" />
             </div>
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-wide text-muted">Estado de hoy</p>
+              <p className="text-[11px] font-bold uppercase tracking-wide text-muted">Semáforo · Semana 24</p>
               <p className="text-sm font-extrabold text-ink">Todo se ve bien</p>
             </div>
           </div>
 
           <div className="absolute top-8 -right-3 hidden items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-[0_20px_50px_rgba(0,0,0,0.12)] sm:flex">
             <div className="rounded-xl bg-brand-50 p-2">
-              <Bell className="h-4 w-4 text-brand-500" />
+              <Megaphone className="h-4 w-4 text-brand-500" />
             </div>
-            <p className="text-xs font-bold text-ink">Semana 24 · Control al día</p>
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-wide text-muted">Pasa la Voz</p>
+              <p className="text-xs font-bold text-ink">Tu pareja: «Voy en camino»</p>
+            </div>
           </div>
         </div>
       </div>

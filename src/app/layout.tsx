@@ -8,9 +8,9 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "HelpMom — Tu compañera en la maternidad",
+  title: "HelpMom — Que tu pareja sepa cuándo lo necesitas",
   description:
-    "Monitorea tu salud y la de tu bebé desde un solo lugar. Descarga HelpMom gratis en Google Play y App Store.",
+    "HelpMom acompaña tu embarazo semana a semana, te avisa con un semáforo cuando algo no está bien y con un toque le pide ayuda a tu acompañante.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
