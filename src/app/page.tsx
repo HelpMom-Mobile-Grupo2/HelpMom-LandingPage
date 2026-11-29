@@ -3,7 +3,6 @@ import React, { useState } from "react";
 import {
   Heart,
   Check,
-  Bell,
   MessageCircle,
   Users,
   BookOpen,
@@ -27,7 +26,13 @@ import {
   HandHeart,
   Activity,
   Info,
+  CirclePlay,
 } from "lucide-react";
+
+// TODO(equipo): reemplazar por los IDs reales de YouTube (lo que va después de "watch?v=").
+// Mientras estén vacíos se muestra un recuadro de "Video disponible pronto".
+const YOUTUBE_PRODUCT_ID = ""; // "About the Product"
+const YOUTUBE_TEAM_ID = ""; // "About the Team"
 
 const HERO_POINTS = [
   { icon: CalendarHeart, label: "Seguimiento semana a semana" },
@@ -448,6 +453,96 @@ const ForWhom = () => (
   </section>
 );
 
+const VIDEOS = [
+  { id: YOUTUBE_PRODUCT_ID, title: "About the Product", desc: "Mira cómo funciona HelpMom de principio a fin." },
+  { id: YOUTUBE_TEAM_ID, title: "About the Team", desc: "Conoce al equipo HelpMom-Mobile-Grupo2 detrás del proyecto." },
+];
+
+const VideoEmbed = ({ id, title }: { id: string; title: string }) => (
+  <div className="aspect-video w-full overflow-hidden rounded-3xl bg-ink">
+    {id ? (
+      <iframe
+        className="h-full w-full"
+        src={`https://www.youtube-nocookie.com/embed/${id}`}
+        title={`Video de HelpMom: ${title}`}
+        loading="lazy"
+        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerPolicy="strict-origin-when-cross-origin"
+        allowFullScreen
+      />
+    ) : (
+      <div className="flex h-full w-full flex-col items-center justify-center gap-3 text-white/80">
+        <CirclePlay className="h-12 w-12 text-brand-300" />
+        <p className="text-sm font-semibold">Video disponible pronto</p>
+      </div>
+    )}
+  </div>
+);
+
+const Videos = () => (
+  <section id="videos" className="py-16 sm:py-24">
+    <Container>
+      <SectionHeader
+        eyebrow="Conoce HelpMom"
+        title="El producto y el equipo, en video."
+        description="Dos videos cortos para entender qué hacemos y quiénes somos."
+      />
+      <div className="grid gap-8 md:grid-cols-2">
+        {VIDEOS.map(({ id, title, desc }) => (
+          <div key={title}>
+            <VideoEmbed id={id} title={title} />
+            <h3 className="mt-5 text-lg font-extrabold text-ink">{title}</h3>
+            <p className="mt-1 text-sm text-muted">{desc}</p>
+          </div>
+        ))}
+      </div>
+    </Container>
+  </section>
+);
+
+// TODO(equipo): reemplazar con 2 o 3 citas reales de las entrevistas de validación
+// (nombre de pila y si es gestante o acompañante). Mientras "quote" esté vacío,
+// la tarjeta se muestra como pendiente.
+const TESTIMONIALS: { quote: string; name: string; role: "Gestante" | "Acompañante" }[] = [
+  { quote: "", name: "Nombre", role: "Gestante" },
+  { quote: "", name: "Nombre", role: "Acompañante" },
+  { quote: "", name: "Nombre", role: "Gestante" },
+];
+
+const Testimonials = () => (
+  <section id="testimonios" className="bg-brand-50/60 py-16 sm:py-24">
+    <Container>
+      <SectionHeader
+        eyebrow="Lo que nos contaron"
+        title="Voces de nuestras entrevistas."
+        description="Gestantes y acompañantes que nos ayudaron a validar la idea."
+      />
+      <div className="grid gap-6 md:grid-cols-3">
+        {TESTIMONIALS.map(({ quote, name, role }, idx) => (
+          <figure
+            key={idx}
+            className={`flex flex-col rounded-3xl p-7 ${quote ? "border border-line bg-white" : "border-2 border-dashed border-brand-200 bg-white/60"}`}
+          >
+            <Quote className="mb-4 h-6 w-6 text-brand-300" />
+            <blockquote className={`flex-grow leading-relaxed ${quote ? "text-ink" : "text-sm italic text-muted"}`}>
+              {quote ? `«${quote}»` : "Cita pendiente de las entrevistas de validación."}
+            </blockquote>
+            <figcaption className="mt-6 flex items-center gap-3">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-100 text-sm font-extrabold text-brand-600">
+                {name.charAt(0)}
+              </span>
+              <span>
+                <span className="block text-sm font-bold text-ink">{name}</span>
+                <span className="block text-xs text-muted">{role}</span>
+              </span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </Container>
+  </section>
+);
+
 const Mission = () => {
   const pillars = [
     { icon: Cpu, title: "Tecnología", desc: "Mediciones y datos claros para entender lo que pasa en tu cuerpo." },
@@ -805,6 +900,8 @@ export default function HelpMomLanding() {
         <ForWhom />
         <Features />
         <Mission />
+        <Videos />
+        <Testimonials />
         <Pricing />
         <FAQ />
         <DownloadCTA />
