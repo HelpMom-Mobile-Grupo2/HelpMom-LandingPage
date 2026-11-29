@@ -25,6 +25,8 @@ import {
   BellRing,
   UserRound,
   HandHeart,
+  Activity,
+  Info,
 } from "lucide-react";
 
 const HERO_POINTS = [
@@ -98,6 +100,15 @@ const StoreButtons = ({ className = "" }: { className?: string }) => (
       </span>
     </a>
   </div>
+);
+
+const AcademicNote = ({ className = "" }: { className?: string }) => (
+  <p
+    className={`inline-flex items-start gap-2 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-900 ${className}`}
+  >
+    <Info className="mt-0.5 h-4 w-4 shrink-0" />
+    Proyecto académico: HelpMom no reemplaza la atención médica.
+  </p>
 );
 
 const Eyebrow = ({ children }: { children: React.ReactNode }) => (
@@ -223,16 +234,7 @@ const Hero = () => (
 
           <StoreButtons className="mt-9" />
 
-          <div className="mt-10 flex items-center gap-3 sm:gap-4">
-            <div className="flex -space-x-3">
-              {["bg-[#FFC4C4]", "bg-[#D4A3A3]", "bg-[#E5B5B5]", "bg-[#F5D5D5]"].map((bg) => (
-                <div key={bg} className={`h-9 w-9 shrink-0 rounded-full sm:h-10 sm:w-10 border-2 border-white ${bg}`} />
-              ))}
-            </div>
-            <p className="text-sm text-muted">
-              <span className="font-bold text-ink">+2,000 mamás</span> ya se sienten más tranquilas
-            </p>
-          </div>
+          <AcademicNote className="mt-8" />
         </div>
 
         <div className="relative mx-auto w-full max-w-sm sm:max-w-md lg:max-w-none">
@@ -448,9 +450,9 @@ const ForWhom = () => (
 
 const Mission = () => {
   const pillars = [
-    { icon: Cpu, title: "Tecnología", desc: "Sensores y datos claros para entender lo que pasa en tu cuerpo." },
+    { icon: Cpu, title: "Tecnología", desc: "Mediciones y datos claros para entender lo que pasa en tu cuerpo." },
     { icon: Sparkles, title: "Inteligencia artificial", desc: "Respuestas inmediatas y orientación cuando más la necesitas." },
-    { icon: Stethoscope, title: "Cuidado humano", desc: "Información lista para compartir con tus profesionales de salud." },
+    { icon: Stethoscope, title: "Cuidado humano", desc: "Un historial ordenado para revisar con tu médico en cada control." },
   ];
   return (
     <section id="nosotros" className="py-16 sm:py-24">
@@ -489,9 +491,9 @@ const Mission = () => {
 const Features = () => {
   const features = [
     {
-      title: "Monitoreo IoT",
-      desc: "Conoce el estado de tu bebé en tiempo real con nuestro sensor inteligente.",
-      icon: Bell,
+      title: "Mediciones simuladas",
+      desc: "El semáforo se alimenta de mediciones simuladas para mostrar cómo funcionaría con un dispositivo real.",
+      icon: Activity,
       color: "text-brand-500",
       iconBg: "bg-brand-100",
     },
@@ -510,8 +512,8 @@ const Features = () => {
       iconBg: "bg-amber-100",
     },
     {
-      title: "Expediente clínico",
-      desc: "Toda tu información de salud, ordenada y disponible para tu doctor.",
+      title: "Historial de síntomas y mediciones",
+      desc: "Todo lo que registras, ordenado por fecha para revisarlo con tu médico.",
       icon: BookOpen,
       color: "text-sky-600",
       iconBg: "bg-sky-100",
@@ -606,8 +608,8 @@ const Pricing = () => (
 
           <ul className="mb-10 flex-grow space-y-4">
             <PlanFeature>Todo lo del Plan Básico</PlanFeature>
-            <PlanFeature>Sensor IoT y alertas en tiempo real</PlanFeature>
-            <PlanFeature>Expediente clínico para tu doctor</PlanFeature>
+            <PlanFeature>Mediciones simuladas y alertas a tu acompañante</PlanFeature>
+            <PlanFeature>Historial de síntomas y mediciones</PlanFeature>
             <PlanFeature>Modo Compañero para tu familia</PlanFeature>
           </ul>
           <a
@@ -625,8 +627,8 @@ const Pricing = () => (
 
 const FAQS = [
   {
-    q: "¿Cómo funciona el sensor IoT?",
-    a: "El sensor se coloca suavemente sobre tu vientre y envía datos seguros a la app HelpMom. Así puedes consultar el bienestar de tu bebé y compartir información relevante con tu equipo médico.",
+    q: "¿Las mediciones son reales?",
+    a: "No. HelpMom es un proyecto académico: las mediciones que alimentan el semáforo son simuladas para mostrar cómo funcionaría la app con un dispositivo de monitoreo. No las uses para tomar decisiones sobre tu salud.",
   },
   {
     q: "¿El Plan Básico es realmente gratis?",
@@ -634,7 +636,7 @@ const FAQS = [
   },
   {
     q: "¿HelpMom reemplaza la consulta médica?",
-    a: "No, HelpMom es un complemento que te ayuda a llevar un mejor control y registro. Siempre debes consultar a tu médico para cualquier diagnóstico.",
+    a: "No. HelpMom te ayuda a llevar un registro y a comunicarte con tu acompañante, pero no diagnostica. Consulta siempre a tu médico y, ante una emergencia, llama al 106 (SAMU).",
   },
   {
     q: "¿Puedo compartir el seguimiento con mi familia?",
@@ -711,7 +713,7 @@ const DownloadCTA = () => (
           <div className="flex flex-col gap-4 lg:items-end">
             <StoreButtons className="[&>a]:bg-white [&>a]:text-ink [&>a:hover]:bg-brand-50 [&_span_span:first-child]:text-muted" />
             <p className="flex items-center gap-2 text-xs text-white/60">
-              <ShieldCheck className="h-4 w-4" /> Tus datos de salud protegidos y cifrados
+              <ShieldCheck className="h-4 w-4" /> Conexión segura (HTTPS)
             </p>
           </div>
         </div>
@@ -785,6 +787,9 @@ const Footer = () => (
 
         <div className="text-xs font-semibold text-muted">© {new Date().getFullYear()} HelpMom</div>
       </div>
+      <p className="mt-8 border-t border-line pt-6 text-center text-xs text-muted">
+        Proyecto académico: HelpMom no reemplaza la atención médica. Ante una emergencia, llama al 106 (SAMU).
+      </p>
     </Container>
   </footer>
 );
