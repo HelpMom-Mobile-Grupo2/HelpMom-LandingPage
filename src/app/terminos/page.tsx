@@ -155,6 +155,7 @@ export default function TerminosPage() {
                 <p>
                   <strong>Nunca ve</strong> tus mediciones, tus síntomas ni tus conversaciones con el asistente.
                 </p>
+                <p>Puedes desvincularlo cuando quieras desde Perfil y deja de ver tu información.</p>
               </Section>
 
               <Section id="derechos-arco" title="6. Derechos ARCO">

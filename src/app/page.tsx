@@ -194,7 +194,7 @@ const STEPS = [
   {
     icon: ClipboardList,
     title: "Registras cómo te sientes",
-    desc: "Anotas tus síntomas, tu ánimo y tus mediciones del día en pocos segundos.",
+    desc: "Anotas tus síntomas y tus mediciones del día en pocos segundos.",
   },
   {
     icon: Siren,
@@ -246,7 +246,7 @@ const AUDIENCES = [
     subtitle: "Tu embarazo, bajo control y sin estrés.",
     items: [
       "Seguimiento del embarazo semana a semana",
-      "Registro diario de síntomas y estado de ánimo",
+      "Registro diario de síntomas y mediciones",
       "Semáforo de salud fácil de entender",
       "Asistente IA para tus dudas de rutina",
       "Pasa la Voz y alerta SOS con un toque",
