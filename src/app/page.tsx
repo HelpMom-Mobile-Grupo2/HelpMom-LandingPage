@@ -128,10 +128,11 @@ const Hero = () => (
   </section>
 );
 
-// TODO(equipo): poner un dato cuantitativo real de las entrevistas de validación
-// (p. ej. { value: "7 de 10", label: "gestantes entrevistadas buscan sus síntomas en internet" }).
-// Mientras sea null, la tarjeta del dato no se muestra.
-const PROBLEM_STAT = null as { value: string; label: string } | null;
+const PROBLEM_STAT = {
+  value: "69,9 %",
+  label: "de las gestantes de un centro de salud de Lima presentó ansiedad prenatal",
+  source: "Salgado-Contreras et al., 2023",
+};
 
 const PROBLEM_PAINS = [
   { icon: MessageCircle, text: "Dudas a deshoras que terminan en búsquedas en internet." },
@@ -179,12 +180,13 @@ const Problem = () => (
             </figcaption>
           </figure>
 
-          {PROBLEM_STAT && (
-            <div className="rounded-[32px] border border-line bg-brand-50 p-8">
-              <p className="text-4xl font-extrabold tracking-tight text-brand-500">{PROBLEM_STAT.value}</p>
-              <p className="mt-2 text-sm text-muted">{PROBLEM_STAT.label}</p>
-            </div>
-          )}
+          <figure className="rounded-[32px] border border-line bg-brand-50 p-8 sm:p-10">
+            <p className="text-4xl font-extrabold tracking-tight text-brand-500 sm:text-5xl">{PROBLEM_STAT.value}</p>
+            <p className="mt-2 text-base font-semibold text-ink">{PROBLEM_STAT.label}</p>
+            <figcaption className="mt-4 text-xs text-muted">
+              Fuente: <cite className="not-italic">{PROBLEM_STAT.source}</cite>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </Container>
@@ -348,13 +350,26 @@ const Videos = () => (
   </section>
 );
 
-// TODO(equipo): reemplazar con 2 o 3 citas reales de las entrevistas de validación
-// (nombre de pila y si es gestante o acompañante). Mientras "quote" esté vacío,
-// la tarjeta se muestra como pendiente.
-const TESTIMONIALS: { quote: string; name: string; role: "Gestante" | "Acompañante" }[] = [
-  { quote: "", name: "Nombre", role: "Gestante" },
-  { quote: "", name: "Nombre", role: "Acompañante" },
-  { quote: "", name: "Nombre", role: "Gestante" },
+// Citas de las entrevistas de validación (informe, sección 2.2.2).
+const TESTIMONIALS = [
+  {
+    quote:
+      "Me gustaría un botón para avisarle a mi pareja sin tener que dar explicaciones, y que mi historial se quede solo para mí.",
+    name: "Aixa",
+    role: "Gestante · 25 años, Monterrico",
+  },
+  {
+    quote:
+      "Como papá primerizo me sentía un espectador. Saber qué necesita ella cada día, sin estar preguntando todo el tiempo, cambiaría mucho las cosas.",
+    name: "Manuel",
+    role: "Acompañante · 21 años, Lince",
+  },
+  {
+    quote:
+      "Ahora vivo lejos de mi pareja, así que poder avisarle rápido y ver un semáforo de cómo estoy me daría mucha tranquilidad.",
+    name: "Sofía",
+    role: "Gestante · 20 años, Pueblo Libre",
+  },
 ];
 
 const Testimonials = () => (
@@ -363,18 +378,16 @@ const Testimonials = () => (
       <SectionHeader
         eyebrow="Lo que nos contaron"
         title="Voces de nuestras entrevistas."
-        description="Gestantes y acompañantes que nos ayudaron a validar la idea."
+        description="Lo que nos contaron gestantes y acompañantes en nuestras entrevistas de validación (Lima, 2026)."
       />
       <div className="grid gap-6 md:grid-cols-3">
-        {TESTIMONIALS.map(({ quote, name, role }, idx) => (
+        {TESTIMONIALS.map(({ quote, name, role }) => (
           <figure
-            key={idx}
-            className={`flex flex-col rounded-3xl p-7 ${quote ? "border border-line bg-white" : "border-2 border-dashed border-brand-200 bg-brand-50/40"}`}
+            key={name}
+            className="flex flex-col rounded-3xl border border-line bg-white p-7 transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-brand-100"
           >
             <Quote className="mb-4 h-6 w-6 text-brand-300" />
-            <blockquote className={`flex-grow leading-relaxed ${quote ? "text-ink" : "text-sm italic text-muted"}`}>
-              {quote ? `«${quote}»` : "Cita pendiente de las entrevistas de validación."}
-            </blockquote>
+            <blockquote className="flex-grow leading-relaxed text-ink">«{quote}»</blockquote>
             <figcaption className="mt-6 flex items-center gap-3">
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-100 text-sm font-extrabold text-brand-600">
                 {name.charAt(0)}
