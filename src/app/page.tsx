@@ -32,8 +32,7 @@ import {
 // IDs de YouTube (lo que va después de "watch?v="). Si un ID está vacío se muestra
 // un recuadro de "Video disponible pronto".
 const YOUTUBE_PRODUCT_ID = "byt8gBcuR3w"; // "About the Product"
-// TODO(equipo): poner el ID real del video "About the Team".
-const YOUTUBE_TEAM_ID = ""; // "About the Team"
+const YOUTUBE_TEAM_ID = "bWgQ2mivwBs"; // "About the Team"
 
 const HERO_POINTS = [
   { icon: CalendarHeart, label: "Seguimiento semana a semana" },
