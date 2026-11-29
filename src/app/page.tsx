@@ -94,9 +94,9 @@ const Hero = () => (
           <div className="relative overflow-hidden rounded-[36px] bg-white p-2 shadow-xl shadow-brand-200/40">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="https://images.unsplash.com/photo-1531983412531-1f49a365ffed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
-              alt="Mamá sonriente abrazando a su hijo pequeño en la playa"
-              className="h-[340px] w-full rounded-[30px] object-cover min-[400px]:h-[420px] sm:h-[500px]"
+              src="/hero-embarazo.png"
+              alt="Gestante sonriendo mientras usa su celular en casa"
+              className="h-[340px] w-full rounded-[30px] object-cover object-[68%_center] min-[400px]:h-[420px] sm:h-[500px]"
             />
           </div>
 
