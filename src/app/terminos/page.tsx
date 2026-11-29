@@ -101,7 +101,6 @@ export default function TerminosPage() {
               </Section>
 
               <Section id="privacidad" title="3. Qué datos guardamos y para qué">
-                {/* TODO(equipo): confirmar que esta lista coincide con lo que realmente guarda la app. */}
                 <p>Solo guardamos los datos necesarios para que la app funcione:</p>
                 <ul>
                   <li>
@@ -109,12 +108,15 @@ export default function TerminosPage() {
                     iniciar sesión.
                   </li>
                   <li>
-                    <strong>Datos del embarazo</strong> (semana de gestación): para mostrarte el seguimiento semana a
-                    semana.
+                    <strong>Datos del embarazo</strong> (fecha de última menstruación y fecha probable de parto): para
+                    calcular tu semana de embarazo y mostrarte el seguimiento semana a semana.
                   </li>
                   <li>
-                    <strong>Registros diarios</strong> (síntomas, estado de ánimo y mediciones simuladas): para calcular
-                    el semáforo de salud y armar tu historial.
+                    <strong>Registros diarios</strong> (síntomas y mediciones simuladas de frecuencia cardiaca fetal y
+                    temperatura): para calcular el semáforo de salud y armar tu historial.
+                  </li>
+                  <li>
+                    <strong>Conversaciones con el asistente</strong>: para mostrarte tu historial de consultas.
                   </li>
                   <li>
                     <strong>Vinculación con tu acompañante y alertas enviadas</strong> (Pasa la Voz y SOS): para
@@ -140,18 +142,18 @@ export default function TerminosPage() {
               </Section>
 
               <Section id="acompanante" title="5. Qué ve el acompañante">
-                {/* TODO(equipo): confirmar con la app del acompañante qué datos ve exactamente. */}
                 <p>
-                  Tu acompañante solo accede a tu información si tú vinculas su cuenta (por ejemplo, con un código QR).
-                  Una vez vinculado, puede ver:
+                  Tu acompañante solo accede a tu información si se vincula con el código que tú generas en la app
+                  (código QR o código manual). Una vez vinculado, puede ver:
                 </p>
                 <ul>
-                  <li>El color de tu semáforo de salud y la semana de embarazo.</li>
+                  <li>Tu nombre y tu semana de embarazo.</li>
+                  <li>El color de tu semáforo de salud, con un mensaje general.</li>
                   <li>Las alertas Pasa la Voz y SOS que le envías.</li>
+                  <li>Los tips del día para acompañarte.</li>
                 </ul>
                 <p>
-                  No ve tus conversaciones con el asistente ni el detalle de tus registros. Puedes desvincularlo cuando
-                  quieras y deja de recibir tu información.
+                  <strong>Nunca ve</strong> tus mediciones, tus síntomas ni tus conversaciones con el asistente.
                 </p>
               </Section>
 
