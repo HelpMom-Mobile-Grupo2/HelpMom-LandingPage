@@ -19,6 +19,8 @@ import {
   CalendarHeart,
   Siren,
   Megaphone,
+  TriangleAlert,
+  Quote,
 } from "lucide-react";
 
 const HERO_POINTS = [
@@ -261,6 +263,69 @@ const Hero = () => (
               <p className="text-xs font-bold text-ink">Tu pareja: «Voy en camino»</p>
             </div>
           </div>
+        </div>
+      </div>
+    </Container>
+  </section>
+);
+
+// TODO(equipo): poner un dato cuantitativo real de las entrevistas de validación
+// (p. ej. { value: "7 de 10", label: "gestantes entrevistadas buscan sus síntomas en internet" }).
+// Mientras sea null, la tarjeta del dato no se muestra.
+const PROBLEM_STAT = null as { value: string; label: string } | null;
+
+const PROBLEM_PAINS = [
+  { icon: MessageCircle, text: "Dudas a deshoras que terminan en búsquedas en internet." },
+  { icon: TriangleAlert, text: "Molestias que se soportan en silencio para no preocupar a nadie." },
+  { icon: Users, text: "Una pareja que quiere ayudar, pero no sabe qué está pasando." },
+];
+
+const Problem = () => (
+  <section id="problema" className="py-16 sm:py-24">
+    <Container>
+      <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
+        <div>
+          <Eyebrow>El problema</Eyebrow>
+          <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl md:text-[44px] md:leading-[1.15]">
+            El embarazo se vive con ansiedad.{" "}
+            <span className="text-brand-500">Y la pareja, desde afuera.</span>
+          </h2>
+          <p className="mt-6 text-base leading-relaxed text-muted sm:text-lg">
+            Muchas gestantes primerizas viven con una preocupación constante por su bebé. Cuando no pueden consultar a
+            un profesional, buscan sus síntomas en internet o aguantan las molestias en silencio. Mientras tanto, su
+            pareja no sabe qué ocurre en cada etapa ni cómo ayudar, y solo atina a preguntar una y otra vez «¿cómo te
+            sientes?».
+          </p>
+          <ul className="mt-8 space-y-3">
+            {PROBLEM_PAINS.map(({ icon: Icon, text }) => (
+              <li key={text} className="flex items-start gap-3 text-sm text-muted sm:text-base">
+                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-50">
+                  <Icon className="h-4 w-4 text-brand-500" />
+                </span>
+                {text}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="flex flex-col justify-center gap-6">
+          <figure className="relative rounded-[32px] bg-ink p-8 text-white sm:p-10">
+            <Quote className="mb-6 h-8 w-8 text-brand-300" />
+            <blockquote className="text-xl font-bold leading-snug sm:text-2xl">
+              Los acompañantes describieron su propio rol en el embarazo como el de un{" "}
+              <span className="text-brand-300">«espectador»</span>.
+            </blockquote>
+            <figcaption className="mt-6 text-sm text-white/75">
+              Hallazgo de nuestras entrevistas de validación a gestantes y acompañantes primerizos de Lima.
+            </figcaption>
+          </figure>
+
+          {PROBLEM_STAT && (
+            <div className="rounded-[32px] border border-line bg-brand-50 p-8">
+              <p className="text-4xl font-extrabold tracking-tight text-brand-500">{PROBLEM_STAT.value}</p>
+              <p className="mt-2 text-sm text-muted">{PROBLEM_STAT.label}</p>
+            </div>
+          )}
         </div>
       </div>
     </Container>
@@ -616,6 +681,7 @@ export default function HelpMomLanding() {
       <Navbar />
       <main>
         <Hero />
+        <Problem />
         <Mission />
         <Features />
         <Pricing />
