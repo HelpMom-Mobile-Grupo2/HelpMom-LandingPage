@@ -21,6 +21,10 @@ import {
   Megaphone,
   TriangleAlert,
   Quote,
+  ClipboardList,
+  BellRing,
+  UserRound,
+  HandHeart,
 } from "lucide-react";
 
 const HERO_POINTS = [
@@ -34,7 +38,7 @@ const APP_STORE_URL = "#";
 const PLAY_STORE_URL = "#";
 
 const NAV_LINKS = [
-  { href: "#nosotros", label: "Nosotros" },
+  { href: "#como-funciona", label: "Cómo funciona" },
   { href: "#funciones", label: "Funciones" },
   { href: "#planes", label: "Planes" },
   { href: "#faq", label: "FAQ" },
@@ -327,6 +331,116 @@ const Problem = () => (
             </div>
           )}
         </div>
+      </div>
+    </Container>
+  </section>
+);
+
+const STEPS = [
+  {
+    icon: ClipboardList,
+    title: "Registras cómo te sientes",
+    desc: "Anotas tus síntomas, tu ánimo y tus mediciones del día en pocos segundos.",
+  },
+  {
+    icon: Siren,
+    title: "HelpMom lo interpreta con el semáforo",
+    desc: "Verde si todo va bien, amarillo si conviene prestar atención y rojo si debes buscar ayuda médica.",
+  },
+  {
+    icon: BellRing,
+    title: "Tu acompañante recibe la alerta",
+    desc: "Le llega al celular lo que necesitas y responde «Voy en camino» con un solo toque.",
+  },
+];
+
+const HowItWorks = () => (
+  <section id="como-funciona" className="bg-brand-50/60 py-16 sm:py-24">
+    <Container>
+      <SectionHeader
+        eyebrow="Cómo funciona"
+        title="Tres pasos, cero explicaciones."
+        description="Tú solo registras cómo te sientes. HelpMom se encarga de avisarle a quien te acompaña."
+      />
+      <ol className="grid gap-6 md:grid-cols-3">
+        {STEPS.map(({ icon: Icon, title, desc }, idx) => (
+          <li key={title} className="relative rounded-3xl border border-line bg-white p-7">
+            <div className="mb-6 flex items-center justify-between">
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-100">
+                <Icon className="h-5 w-5 text-brand-500" />
+              </span>
+              <span className="text-5xl font-extrabold text-brand-100" aria-hidden="true">
+                {idx + 1}
+              </span>
+            </div>
+            <h3 className="text-lg font-extrabold text-ink">
+              <span className="sr-only">Paso {idx + 1}: </span>
+              {title}
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted">{desc}</p>
+          </li>
+        ))}
+      </ol>
+    </Container>
+  </section>
+);
+
+const AUDIENCES = [
+  {
+    icon: UserRound,
+    title: "Para la mamá",
+    subtitle: "Tu embarazo, bajo control y sin estrés.",
+    items: [
+      "Seguimiento del embarazo semana a semana",
+      "Registro diario de síntomas y estado de ánimo",
+      "Semáforo de salud fácil de entender",
+      "Asistente IA para tus dudas de rutina",
+      "Pasa la Voz y alerta SOS con un toque",
+    ],
+    card: "bg-white border-line",
+  },
+  {
+    icon: HandHeart,
+    title: "Para el acompañante",
+    subtitle: "Deja de ser espectador y acompaña de verdad.",
+    items: [
+      "Vinculación con la cuenta de la mamá por código QR",
+      "Alertas de Pasa la Voz y SOS en tu celular",
+      "Respuesta «Voy en camino» con un toque",
+      "Estado del semáforo de tu pareja",
+      "Consejos diarios para cada etapa, sin tecnicismos",
+    ],
+    card: "bg-brand-50 border-brand-200",
+  },
+];
+
+const ForWhom = () => (
+  <section id="para-quien" className="py-16 sm:py-24">
+    <Container>
+      <SectionHeader
+        eyebrow="Dos apps, un mismo equipo"
+        title="Pensado para los dos."
+        description="Cada uno tiene su propia app, conectadas entre sí para que nadie se quede afuera."
+      />
+      <div className="grid gap-6 md:grid-cols-2">
+        {AUDIENCES.map(({ icon: Icon, title, subtitle, items, card }) => (
+          <div key={title} className={`rounded-[32px] border p-7 sm:p-10 ${card}`}>
+            <div className="flex items-center gap-4">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-100">
+                <Icon className="h-6 w-6 text-brand-500" />
+              </span>
+              <div>
+                <h3 className="text-xl font-extrabold text-ink">{title}</h3>
+                <p className="text-sm text-muted">{subtitle}</p>
+              </div>
+            </div>
+            <ul className="mt-8 space-y-4">
+              {items.map((item) => (
+                <PlanFeature key={item}>{item}</PlanFeature>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </Container>
   </section>
@@ -682,8 +796,10 @@ export default function HelpMomLanding() {
       <main>
         <Hero />
         <Problem />
-        <Mission />
+        <HowItWorks />
+        <ForWhom />
         <Features />
+        <Mission />
         <Pricing />
         <FAQ />
         <DownloadCTA />
