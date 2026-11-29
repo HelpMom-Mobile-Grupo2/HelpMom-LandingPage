@@ -1,15 +1,15 @@
 "use client";
 import React, { useState } from "react";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import { AcademicNote, Container, Eyebrow, SectionHeader } from "@/components/ui";
 import {
-  Heart,
   Check,
   MessageCircle,
   Users,
   BookOpen,
   ChevronDown,
   Sparkles,
-  Menu,
-  X,
   ShieldCheck,
   Cpu,
   Stethoscope,
@@ -25,7 +25,6 @@ import {
   UserRound,
   HandHeart,
   Activity,
-  Info,
   CirclePlay,
 } from "lucide-react";
 
@@ -44,26 +43,7 @@ const HERO_POINTS = [
 const APP_STORE_URL = "#";
 const PLAY_STORE_URL = "#";
 
-const NAV_LINKS = [
-  { href: "#como-funciona", label: "Cómo funciona" },
-  { href: "#funciones", label: "Funciones" },
-  { href: "#planes", label: "Planes" },
-  { href: "#faq", label: "FAQ" },
-  { href: "#contacto", label: "Contacto" },
-];
-
 /* ---------- Shared pieces ---------- */
-
-const Logo = ({ size = "md" }: { size?: "md" | "sm" }) => (
-  <a href="#" className="flex items-center gap-2" aria-label="HelpMom inicio">
-    <span className={`bg-brand-500 rounded-xl ${size === "md" ? "p-1.5" : "p-1"}`}>
-      <Heart className={`${size === "md" ? "h-5 w-5" : "h-4 w-4"} text-white fill-white`} />
-    </span>
-    <span className={`${size === "md" ? "text-xl" : "text-lg"} font-extrabold text-ink tracking-tight`}>
-      Help<span className="text-brand-500">Mom</span>
-    </span>
-  </a>
-);
 
 const AppleIcon = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
@@ -107,103 +87,7 @@ const StoreButtons = ({ className = "" }: { className?: string }) => (
   </div>
 );
 
-const AcademicNote = ({ className = "" }: { className?: string }) => (
-  <p
-    className={`inline-flex items-start gap-2 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-900 ${className}`}
-  >
-    <Info className="mt-0.5 h-4 w-4 shrink-0" />
-    Proyecto académico: HelpMom no reemplaza la atención médica.
-  </p>
-);
-
-const Eyebrow = ({ children }: { children: React.ReactNode }) => (
-  <span className="mb-4 inline-block text-xs font-bold uppercase tracking-[0.2em] text-brand-500">{children}</span>
-);
-
-const SectionHeader = ({
-  eyebrow,
-  title,
-  description,
-}: {
-  eyebrow: string;
-  title: React.ReactNode;
-  description?: string;
-}) => (
-  <div className="mx-auto mb-10 max-w-2xl text-center sm:mb-14">
-    <Eyebrow>{eyebrow}</Eyebrow>
-    <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl md:text-[44px] md:leading-[1.15]">
-      {title}
-    </h2>
-    {description && <p className="mt-4 text-base leading-relaxed text-muted">{description}</p>}
-  </div>
-);
-
-const Container = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => (
-  <div className={`mx-auto max-w-6xl px-5 sm:px-6 lg:px-8 ${className}`}>{children}</div>
-);
-
 /* ---------- Sections ---------- */
-
-const Navbar = () => {
-  const [open, setOpen] = useState(false);
-  return (
-    <header className="fixed top-0 z-50 w-full border-b border-line/70 bg-white/85 backdrop-blur-md">
-      <Container>
-        <div className="flex h-16 items-center justify-between sm:h-18">
-          <Logo />
-
-          <nav className="hidden items-center gap-8 lg:flex">
-            {NAV_LINKS.map((l) => (
-              <a key={l.href} href={l.href} className="text-sm font-semibold text-muted transition-colors hover:text-brand-500">
-                {l.label}
-              </a>
-            ))}
-          </nav>
-
-          <a
-            href="#descargar"
-            className="hidden items-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-brand-600 lg:inline-flex"
-          >
-            <Download className="h-4 w-4" />
-            Descargar app
-          </a>
-
-          <button
-            className="-mr-2 rounded-xl p-2 text-ink lg:hidden"
-            onClick={() => setOpen(!open)}
-            aria-label={open ? "Cerrar menú" : "Abrir menú"}
-            aria-expanded={open}
-          >
-            {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
-        </div>
-
-        {open && (
-          <div className="flex flex-col gap-1 pb-5 lg:hidden">
-            {NAV_LINKS.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                onClick={() => setOpen(false)}
-                className="rounded-xl px-3 py-2.5 text-sm font-semibold text-muted hover:bg-brand-50 hover:text-brand-500"
-              >
-                {l.label}
-              </a>
-            ))}
-            <a
-              href="#descargar"
-              onClick={() => setOpen(false)}
-              className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-5 py-3 text-sm font-bold text-white"
-            >
-              <Download className="h-4 w-4" />
-              Descargar app
-            </a>
-          </div>
-        )}
-      </Container>
-    </header>
-  );
-};
 
 const Hero = () => (
   <section className="relative overflow-hidden bg-gradient-to-b from-brand-50 to-white pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-40 lg:pb-28">
@@ -863,30 +747,6 @@ const Contact = () => (
       </div>
     </Container>
   </section>
-);
-
-const Footer = () => (
-  <footer className="border-t border-line py-12">
-    <Container>
-      <div className="flex flex-col items-center justify-between gap-6 text-center md:flex-row md:text-left">
-        <div className="flex flex-col items-center gap-2 md:items-start">
-          <Logo size="sm" />
-          <span className="text-xs text-muted">Cuidando de ti, cuidando de ambos.</span>
-        </div>
-
-        <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs lg:gap-x-8 font-semibold text-muted">
-          <a href="#" className="transition-colors hover:text-brand-500">Términos y condiciones</a>
-          <a href="#" className="transition-colors hover:text-brand-500">Política de privacidad</a>
-          <a href="#contacto" className="transition-colors hover:text-brand-500">Ayuda</a>
-        </div>
-
-        <div className="text-xs font-semibold text-muted">© {new Date().getFullYear()} HelpMom</div>
-      </div>
-      <p className="mt-8 border-t border-line pt-6 text-center text-xs text-muted">
-        Proyecto académico: HelpMom no reemplaza la atención médica. Ante una emergencia, llama al 106 (SAMU).
-      </p>
-    </Container>
-  </footer>
 );
 
 export default function HelpMomLanding() {
