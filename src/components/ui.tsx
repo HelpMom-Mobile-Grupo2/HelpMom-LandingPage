@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { Heart, Info } from "lucide-react";
+import { Download, Heart, Info } from "lucide-react";
 
 export const Logo = ({ size = "md" }: { size?: "md" | "sm" }) => (
   <Link href="/" className="flex items-center gap-2" aria-label="HelpMom, ir al inicio">
@@ -46,4 +46,15 @@ export const AcademicNote = ({ className = "" }: { className?: string }) => (
     <Info className="mt-0.5 h-4 w-4 shrink-0" />
     Proyecto académico: HelpMom no reemplaza la atención médica.
   </p>
+);
+
+// Único llamado a la acción: lleva a la sección de descarga de la beta.
+export const BetaButton = ({ className = "" }: { className?: string }) => (
+  <a
+    href="#descargar"
+    className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand-500 px-7 py-3.5 text-sm font-bold text-white shadow-md shadow-brand-200 transition hover:-translate-y-0.5 hover:bg-brand-600 ${className}`}
+  >
+    <Download className="h-4 w-4" />
+    Probar la app (versión beta)
+  </a>
 );

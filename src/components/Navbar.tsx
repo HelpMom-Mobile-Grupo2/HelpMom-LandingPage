@@ -34,7 +34,7 @@ export default function Navbar() {
             className="hidden items-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-brand-600 lg:inline-flex"
           >
             <Download className="h-4 w-4" />
-            Descargar app
+            Probar la beta
           </Link>
 
           <button
@@ -65,7 +65,7 @@ export default function Navbar() {
               className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-5 py-3 text-sm font-bold text-white"
             >
               <Download className="h-4 w-4" />
-              Descargar app
+              Probar la beta
             </Link>
           </div>
         )}

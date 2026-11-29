@@ -12,8 +12,8 @@ export default function Footer() {
           </div>
 
           <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs lg:gap-x-8 font-semibold text-muted">
-            <a href="#" className="transition-colors hover:text-brand-500">Términos y condiciones</a>
-            <a href="#" className="transition-colors hover:text-brand-500">Política de privacidad</a>
+            <Link href="/terminos" className="transition-colors hover:text-brand-500">Términos y condiciones</Link>
+            <Link href="/terminos#privacidad" className="transition-colors hover:text-brand-500">Política de privacidad</Link>
             <Link href="/#contacto" className="transition-colors hover:text-brand-500">Ayuda</Link>
           </div>
 

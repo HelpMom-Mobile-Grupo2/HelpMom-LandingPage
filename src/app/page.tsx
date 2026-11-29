@@ -2,7 +2,8 @@
 import React, { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { AcademicNote, Container, Eyebrow, SectionHeader } from "@/components/ui";
+import { AcademicNote, BetaButton, Container, Eyebrow, SectionHeader } from "@/components/ui";
+import { CONTACT_EMAIL, FIREBASE_INVITE_URL } from "@/lib/site";
 import {
   Check,
   MessageCircle,
@@ -39,53 +40,7 @@ const HERO_POINTS = [
   { icon: Megaphone, label: "Pasa la Voz a tu pareja" },
 ];
 
-// Reemplazar por los enlaces reales de las tiendas cuando la app esté publicada.
-const APP_STORE_URL = "#";
-const PLAY_STORE_URL = "#";
-
 /* ---------- Shared pieces ---------- */
-
-const AppleIcon = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
-    <path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701" />
-  </svg>
-);
-
-const GooglePlayIcon = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
-    <path fill="#00D7FE" d="M1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924z" />
-    <path fill="#00F076" d="M13.544 10.989l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973z" />
-    <path fill="#FFC900" d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594z" />
-    <path fill="#FF3A44" d="M13.544 13.056l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z" />
-  </svg>
-);
-
-const StoreButtons = ({ className = "" }: { className?: string }) => (
-  <div className={`flex flex-col gap-3 min-[400px]:flex-row min-[400px]:flex-wrap ${className}`}>
-    <a
-      href={PLAY_STORE_URL}
-      className="inline-flex items-center justify-center gap-3 rounded-2xl bg-ink px-5 py-3 text-white transition hover:-translate-y-0.5 hover:bg-black hover:shadow-lg min-[400px]:justify-start"
-      aria-label="Descargar en Google Play"
-    >
-      <GooglePlayIcon className="h-7 w-7" />
-      <span className="flex flex-col leading-tight text-left">
-        <span className="text-[10px] font-medium uppercase tracking-wider text-white/70">Disponible en</span>
-        <span className="text-base font-bold">Google Play</span>
-      </span>
-    </a>
-    <a
-      href={APP_STORE_URL}
-      className="inline-flex items-center justify-center gap-3 rounded-2xl bg-ink px-5 py-3 text-white transition hover:-translate-y-0.5 hover:bg-black hover:shadow-lg min-[400px]:justify-start"
-      aria-label="Descargar en App Store"
-    >
-      <AppleIcon className="h-7 w-7" />
-      <span className="flex flex-col leading-tight text-left">
-        <span className="text-[10px] font-medium uppercase tracking-wider text-white/70">Descárgala en</span>
-        <span className="text-base font-bold">App Store</span>
-      </span>
-    </a>
-  </div>
-);
 
 /* ---------- Sections ---------- */
 
@@ -121,7 +76,15 @@ const Hero = () => (
             ))}
           </ul>
 
-          <StoreButtons className="mt-9" />
+          <div className="mt-9 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:items-center min-[420px]:gap-6">
+            <BetaButton />
+            <a
+              href="#como-funciona"
+              className="inline-flex min-h-11 items-center justify-center text-sm font-bold text-ink transition-colors hover:text-brand-600"
+            >
+              Ver cómo funciona <span className="ml-2" aria-hidden="true">→</span>
+            </a>
+          </div>
 
           <AcademicNote className="mt-8" />
         </div>
@@ -566,7 +529,7 @@ const Pricing = () => (
             className="inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-brand-500 py-3.5 text-sm font-bold text-brand-500 transition hover:bg-brand-50"
           >
             <Download className="h-4 w-4" />
-            Descargar gratis
+            Probar la beta gratis
           </a>
         </div>
 
@@ -596,7 +559,7 @@ const Pricing = () => (
             className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-500 py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-brand-600"
           >
             <Download className="h-4 w-4" />
-            Descargar app
+            Probar la beta
           </a>
         </div>
       </div>
@@ -671,27 +634,71 @@ const FAQ = () => {
   );
 };
 
+const BETA_MAILTO = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+  "Quiero probar la beta de HelpMom"
+)}&body=${encodeURIComponent(
+  "Hola, quiero probar la beta de HelpMom.\n\nNombre:\nCorreo para la invitación:\nCelular (Android o iPhone):\nSoy (gestante / acompañante):"
+)}`;
+
+const BETA_STEPS = [
+  "Pídenos acceso por correo.",
+  "Recibe la invitación de Firebase App Distribution.",
+  "Instala HelpMom y crea tu cuenta.",
+];
+
 const DownloadCTA = () => (
   <section id="descargar" className="py-16 sm:py-24">
     <Container>
       <div className="relative overflow-hidden rounded-[32px] bg-ink px-6 py-12 sm:rounded-[40px] sm:px-12 sm:py-16 lg:px-14">
         <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-brand-500/30 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-brand-300/20 blur-3xl" />
-        <div className="relative grid items-center gap-10 lg:grid-cols-[1.4fr_1fr]">
+        <div className="relative grid items-center gap-10 lg:grid-cols-[1.3fr_1fr] lg:gap-14">
           <div>
             <span className="mb-4 inline-block text-xs font-bold uppercase tracking-[0.2em] text-brand-300">
-              Empieza hoy, gratis
+              Versión beta
             </span>
             <h2 className="text-[28px] font-extrabold leading-tight tracking-tight text-white sm:text-4xl md:text-[44px]">
-              Lleva HelpMom contigo a todas partes.
+              Prueba HelpMom antes que nadie.
             </h2>
-            <p className="mt-4 max-w-lg leading-relaxed text-white/70">
-              Descarga la app, crea tu cuenta en minutos y empieza a cuidar de ti y de tu bebé con el Plan Básico gratis.
+            <p className="mt-4 max-w-lg leading-relaxed text-white/75">
+              La app todavía no está en las tiendas. La distribuimos con{" "}
+              <strong className="text-white">Firebase App Distribution</strong>, la herramienta de Google para
+              compartir versiones de prueba: pídenos acceso y te llegará una invitación a tu correo.
             </p>
+            <ol className="mt-8 space-y-3">
+              {BETA_STEPS.map((step, idx) => (
+                <li key={step} className="flex items-center gap-3 text-sm text-white/85">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/10 text-xs font-extrabold text-brand-300">
+                    {idx + 1}
+                  </span>
+                  {step}
+                </li>
+              ))}
+            </ol>
           </div>
-          <div className="flex flex-col gap-4 lg:items-end">
-            <StoreButtons className="[&>a]:bg-white [&>a]:text-ink [&>a:hover]:bg-brand-50 [&_span_span:first-child]:text-muted" />
-            <p className="flex items-center gap-2 text-xs text-white/60">
+          <div className="flex flex-col gap-4 rounded-3xl bg-white/5 p-6 ring-1 ring-white/10 sm:p-8">
+            <a
+              href={BETA_MAILTO}
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-bold text-ink transition hover:bg-brand-50"
+            >
+              <Mail className="h-4 w-4" />
+              Pedir acceso a la beta
+            </a>
+            {FIREBASE_INVITE_URL && (
+              <a
+                href={FIREBASE_INVITE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/30 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-white/10"
+              >
+                <Download className="h-4 w-4" />
+                Unirme con el enlace de invitación
+              </a>
+            )}
+            <p className="text-center text-xs text-white/75">
+              o escríbenos a <span className="break-all font-semibold text-white">{CONTACT_EMAIL}</span>
+            </p>
+            <p className="flex items-center justify-center gap-2 text-xs text-white/75">
               <ShieldCheck className="h-4 w-4" /> Conexión segura (HTTPS)
             </p>
           </div>
@@ -700,6 +707,14 @@ const DownloadCTA = () => (
     </Container>
   </section>
 );
+
+// El formulario abre el cliente de correo con el mensaje ya escrito (no hay backend).
+const handleContactSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  e.preventDefault();
+  const data = new FormData(e.currentTarget);
+  const body = `Nombre: ${data.get("nombre")}\nEmail: ${data.get("email")}\n\n${data.get("mensaje")}`;
+  window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Contacto desde la web de HelpMom")}&body=${encodeURIComponent(body)}`;
+};
 
 const Contact = () => (
   <section id="contacto" className="pb-16 sm:pb-24">
@@ -716,22 +731,28 @@ const Contact = () => (
             Cuéntanos cómo podemos acompañarte. Nuestro equipo te responderá con mucho cariño.
           </p>
         </div>
-        <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
+        <form className="space-y-4" onSubmit={handleContactSubmit}>
           <div className="grid gap-4 sm:grid-cols-2">
             <input
               type="text"
+              name="nombre"
+              required
               aria-label="Tu nombre"
               placeholder="Tu nombre"
               className="w-full rounded-2xl bg-white px-5 py-4 text-sm outline-none ring-brand-300 transition placeholder:text-gray-400 focus:ring-2"
             />
             <input
               type="email"
+              name="email"
+              required
               aria-label="Tu email"
               placeholder="Tu email"
               className="w-full rounded-2xl bg-white px-5 py-4 text-sm outline-none ring-brand-300 transition placeholder:text-gray-400 focus:ring-2"
             />
           </div>
           <textarea
+            name="mensaje"
+            required
             rows={4}
             aria-label="Mensaje"
             placeholder="¿En qué podemos ayudarte?"
