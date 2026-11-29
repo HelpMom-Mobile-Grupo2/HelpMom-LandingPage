@@ -45,7 +45,7 @@ const HERO_POINTS = [
 /* ---------- Sections ---------- */
 
 const Hero = () => (
-  <section className="relative overflow-hidden bg-gradient-to-b from-brand-50 to-white pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-40 lg:pb-28">
+  <section className="relative overflow-hidden bg-gradient-to-b from-brand-50 to-white pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-40 lg:pb-24">
     <div className="pointer-events-none absolute -top-40 -right-40 h-[480px] w-[480px] rounded-full bg-brand-100/70 blur-3xl" />
     <Container>
       <div className="relative grid items-center gap-14 lg:grid-cols-2 lg:gap-16">
@@ -95,7 +95,7 @@ const Hero = () => (
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="https://images.unsplash.com/photo-1531983412531-1f49a365ffed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
-              alt="Mujer embarazada sonriendo"
+              alt="Mamá sonriente abrazando a su hijo pequeño en la playa"
               className="h-[340px] w-full rounded-[30px] object-cover min-[400px]:h-[420px] sm:h-[500px]"
             />
           </div>
@@ -139,7 +139,7 @@ const PROBLEM_PAINS = [
 ];
 
 const Problem = () => (
-  <section id="problema" className="py-16 sm:py-24">
+  <section id="problema" className="py-16 sm:py-20 lg:py-24">
     <Container>
       <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
         <div>
@@ -209,7 +209,7 @@ const STEPS = [
 ];
 
 const HowItWorks = () => (
-  <section id="como-funciona" className="bg-brand-50/60 py-16 sm:py-24">
+  <section id="como-funciona" className="bg-brand-50/60 py-16 sm:py-20 lg:py-24">
     <Container>
       <SectionHeader
         eyebrow="Cómo funciona"
@@ -269,7 +269,7 @@ const AUDIENCES = [
 ];
 
 const ForWhom = () => (
-  <section id="para-quien" className="py-16 sm:py-24">
+  <section id="para-quien" className="py-16 sm:py-20 lg:py-24">
     <Container>
       <SectionHeader
         eyebrow="Dos apps, un mismo equipo"
@@ -327,7 +327,7 @@ const VideoEmbed = ({ id, title }: { id: string; title: string }) => (
 );
 
 const Videos = () => (
-  <section id="videos" className="py-16 sm:py-24">
+  <section id="videos" className="bg-brand-50/60 py-16 sm:py-20 lg:py-24">
     <Container>
       <SectionHeader
         eyebrow="Conoce HelpMom"
@@ -357,7 +357,7 @@ const TESTIMONIALS: { quote: string; name: string; role: "Gestante" | "Acompaña
 ];
 
 const Testimonials = () => (
-  <section id="testimonios" className="bg-brand-50/60 py-16 sm:py-24">
+  <section id="testimonios" className="py-16 sm:py-20 lg:py-24">
     <Container>
       <SectionHeader
         eyebrow="Lo que nos contaron"
@@ -368,7 +368,7 @@ const Testimonials = () => (
         {TESTIMONIALS.map(({ quote, name, role }, idx) => (
           <figure
             key={idx}
-            className={`flex flex-col rounded-3xl p-7 ${quote ? "border border-line bg-white" : "border-2 border-dashed border-brand-200 bg-white/60"}`}
+            className={`flex flex-col rounded-3xl p-7 ${quote ? "border border-line bg-white" : "border-2 border-dashed border-brand-200 bg-brand-50/40"}`}
           >
             <Quote className="mb-4 h-6 w-6 text-brand-300" />
             <blockquote className={`flex-grow leading-relaxed ${quote ? "text-ink" : "text-sm italic text-muted"}`}>
@@ -397,7 +397,7 @@ const Mission = () => {
     { icon: Stethoscope, title: "Cuidado humano", desc: "Un historial ordenado para revisar con tu médico en cada control." },
   ];
   return (
-    <section id="nosotros" className="py-16 sm:py-24">
+    <section id="nosotros" className="py-16 sm:py-20 lg:py-24">
       <Container>
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
           <div>
@@ -463,7 +463,7 @@ const Features = () => {
   ];
 
   return (
-    <section id="funciones" className="bg-brand-50/60 py-16 sm:py-24">
+    <section id="funciones" className="bg-brand-50/60 py-16 sm:py-20 lg:py-24">
       <Container>
         <SectionHeader
           eyebrow="Todo en un solo lugar"
@@ -499,7 +499,7 @@ const PlanFeature = ({ children }: { children: React.ReactNode }) => (
 );
 
 const Pricing = () => (
-  <section id="planes" className="py-16 sm:py-24">
+  <section id="planes" className="bg-brand-50/60 py-16 sm:py-20 lg:py-24">
     <Container>
       <SectionHeader
         eyebrow="Elige tu tranquilidad"
@@ -534,7 +534,7 @@ const Pricing = () => (
         </div>
 
         {/* Plan Cuidado Integral */}
-        <div className="relative flex flex-col rounded-[32px] border-2 border-brand-300 bg-brand-50 p-7 shadow-xl shadow-brand-100 sm:p-10 md:p-8 lg:p-10">
+        <div className="relative flex flex-col rounded-[32px] border-2 border-brand-300 bg-white p-7 shadow-xl shadow-brand-100 sm:p-10 md:p-8 lg:p-10">
           <span className="absolute -top-3.5 right-6 rounded-full sm:right-8 bg-brand-500 px-4 py-1.5 text-[10px] font-bold uppercase tracking-widest text-white shadow-sm">
             Más elegido
           </span>
@@ -589,7 +589,7 @@ const FAQS = [
 const FAQ = () => {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
   return (
-    <section id="faq" className="bg-brand-50/60 py-16 sm:py-24">
+    <section id="faq" className="py-16 sm:py-20 lg:py-24">
       <Container>
         <div className="grid gap-12 lg:grid-cols-3 lg:gap-16">
           <div>
@@ -602,7 +602,7 @@ const FAQ = () => {
             </p>
             <a
               href="#contacto"
-              className="mt-6 inline-flex items-center text-sm font-bold text-brand-500 transition-colors hover:text-brand-600"
+              className="mt-4 inline-flex min-h-11 items-center text-sm font-bold text-brand-500 transition-colors hover:text-brand-600"
             >
               Hablar con nosotros <span className="ml-2">→</span>
             </a>
@@ -612,7 +612,7 @@ const FAQ = () => {
             {FAQS.map((item, idx) => {
               const isOpen = openIdx === idx;
               return (
-                <div key={item.q} className="rounded-2xl border border-line bg-white">
+                <div key={item.q} className="rounded-2xl border border-line bg-white transition-colors hover:border-brand-200">
                   <button
                     onClick={() => setOpenIdx(isOpen ? null : idx)}
                     className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left sm:px-6 sm:py-5"
@@ -647,7 +647,7 @@ const BETA_STEPS = [
 ];
 
 const DownloadCTA = () => (
-  <section id="descargar" className="py-16 sm:py-24">
+  <section id="descargar" className="py-16 sm:py-20 lg:py-24">
     <Container>
       <div className="relative overflow-hidden rounded-[32px] bg-ink px-6 py-12 sm:rounded-[40px] sm:px-12 sm:py-16 lg:px-14">
         <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-brand-500/30 blur-3xl" />
@@ -717,7 +717,7 @@ const handleContactSubmit = (e: React.FormEvent<HTMLFormElement>) => {
 };
 
 const Contact = () => (
-  <section id="contacto" className="pb-16 sm:pb-24">
+  <section id="contacto" className="pb-16 sm:pb-20 lg:pb-24">
     <Container>
       <div className="grid gap-10 rounded-[32px] bg-brand-100 p-6 sm:rounded-[40px] sm:p-12 lg:grid-cols-2 lg:gap-16 lg:p-16">
         <div>
@@ -739,7 +739,7 @@ const Contact = () => (
               required
               aria-label="Tu nombre"
               placeholder="Tu nombre"
-              className="w-full rounded-2xl bg-white px-5 py-4 text-sm outline-none ring-brand-300 transition placeholder:text-gray-400 focus:ring-2"
+              className="w-full rounded-2xl bg-white px-5 py-4 text-sm outline-none ring-brand-300 transition placeholder:text-gray-500 focus:ring-2"
             />
             <input
               type="email"
@@ -747,7 +747,7 @@ const Contact = () => (
               required
               aria-label="Tu email"
               placeholder="Tu email"
-              className="w-full rounded-2xl bg-white px-5 py-4 text-sm outline-none ring-brand-300 transition placeholder:text-gray-400 focus:ring-2"
+              className="w-full rounded-2xl bg-white px-5 py-4 text-sm outline-none ring-brand-300 transition placeholder:text-gray-500 focus:ring-2"
             />
           </div>
           <textarea
@@ -756,7 +756,7 @@ const Contact = () => (
             rows={4}
             aria-label="Mensaje"
             placeholder="¿En qué podemos ayudarte?"
-            className="w-full resize-none rounded-2xl bg-white px-5 py-4 text-sm outline-none ring-brand-300 transition placeholder:text-gray-400 focus:ring-2"
+            className="w-full resize-none rounded-2xl bg-white px-5 py-4 text-sm outline-none ring-brand-300 transition placeholder:text-gray-500 focus:ring-2"
           />
           <button
             type="submit"

@@ -21,9 +21,9 @@ export default function Navbar() {
         <div className="flex h-16 items-center justify-between sm:h-18">
           <Logo />
 
-          <nav className="hidden items-center gap-8 lg:flex">
+          <nav className="hidden items-center gap-6 lg:flex xl:gap-8">
             {NAV_LINKS.map((l) => (
-              <Link key={l.href} href={l.href} className="text-sm font-semibold text-muted transition-colors hover:text-brand-500">
+              <Link key={l.href} href={l.href} className="inline-flex min-h-11 items-center text-sm font-semibold text-muted transition-colors hover:text-brand-500">
                 {l.label}
               </Link>
             ))}
@@ -31,14 +31,14 @@ export default function Navbar() {
 
           <Link
             href="/#descargar"
-            className="hidden items-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-brand-600 lg:inline-flex"
+            className="hidden min-h-11 items-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-brand-600 lg:inline-flex"
           >
             <Download className="h-4 w-4" />
             Probar la beta
           </Link>
 
           <button
-            className="-mr-2 rounded-xl p-2 text-ink lg:hidden"
+            className="-mr-2.5 rounded-xl p-2.5 text-ink lg:hidden"
             onClick={() => setOpen(!open)}
             aria-label={open ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={open}
@@ -54,7 +54,7 @@ export default function Navbar() {
                 key={l.href}
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="rounded-xl px-3 py-2.5 text-sm font-semibold text-muted hover:bg-brand-50 hover:text-brand-500"
+                className="flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold text-muted hover:bg-brand-50 hover:text-brand-500"
               >
                 {l.label}
               </Link>
@@ -62,7 +62,7 @@ export default function Navbar() {
             <Link
               href="/#descargar"
               onClick={() => setOpen(false)}
-              className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-5 py-3 text-sm font-bold text-white"
+              className="mt-2 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand-500 px-5 py-3 text-sm font-bold text-white"
             >
               <Download className="h-4 w-4" />
               Probar la beta

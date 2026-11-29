@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Download, Heart, Info } from "lucide-react";
 
 export const Logo = ({ size = "md" }: { size?: "md" | "sm" }) => (
-  <Link href="/" className="flex items-center gap-2" aria-label="HelpMom, ir al inicio">
+  <Link href="/" className="flex min-h-11 items-center gap-2" aria-label="HelpMom, ir al inicio">
     <span className={`bg-brand-500 rounded-xl ${size === "md" ? "p-1.5" : "p-1"}`}>
       <Heart className={`${size === "md" ? "h-5 w-5" : "h-4 w-4"} text-white fill-white`} />
     </span>
